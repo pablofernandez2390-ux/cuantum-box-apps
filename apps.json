@@ -1,23 +1,10 @@
 [
-  {
-    "titulo": "Minigames Retro",
-    "descripcion": "Mis minigames: Estrato, Hervor y más.",
-    "url": "https://TU-USUARIO.github.io/NOMBRE-REPO-1/",
-    "imagen": "previews/minigames-retro.png",
-    "categoria": "Juegos"
-  },
-  {
-    "titulo": "Calendario de comidas",
-    "descripcion": "Organiza las 4 comidas diarias, con registro y PDF.",
-    "url": "https://TU-USUARIO.github.io/NOMBRE-REPO-2/",
-    "imagen": "",
-    "categoria": "Herramientas"
-  },
-  {
-    "titulo": "Galería",
-    "descripcion": "Imágenes, GIF y videos sin sonido.",
-    "url": "https://TU-USUARIO.github.io/NOMBRE-REPO-3/",
-    "imagen": "",
-    "categoria": "Herramientas"
-  }
+  {"titulo": "Kroneternus", "descripcion": "Estrategia RPG cooperativa contra Vortheon. Prototipo 3D.", "url": "https://pablofernandez2390-ux.github.io/kroneternus/", "imagen": "previews/kroneternus.jpg", "categoria": "Juegos"},
+  {"titulo": "Guerra de Facciones", "descripcion": "Juego de cartas de estrategia de Estandartes Eternos.", "url": "https://pablofernandez2390-ux.github.io/guerra-de-facciones/", "imagen": "previews/guerra-de-facciones.jpg", "categoria": "Juegos"},
+  {"titulo": "Minigames Retro", "descripcion": "Pequeños juegos con estética retro y sonido ASMR.", "url": "https://pablofernandez2390-ux.github.io/Minigames/", "imagen": "previews/minigames.jpg", "categoria": "Juegos"},
+  {"titulo": "Calendario de la huerta", "descripcion": "Qué sembrar y cosechar cada mes en Uruguay.", "url": "https://pablofernandez2390-ux.github.io/calendario-huerta/", "imagen": "previews/calendario-huerta.jpg", "categoria": "Herramientas"},
+  {"titulo": "Calendario de comidas", "descripcion": "Organiza las 4 comidas diarias de un niño, con registro.", "url": "https://pablofernandez2390-ux.github.io/CalendarioComidasPedi-trico/", "imagen": "previews/calendario-comidas.jpg", "categoria": "Herramientas"},
+  {"titulo": "Galería", "descripcion": "Galerías de imágenes, GIF y videos sin sonido, con favoritos.", "url": "https://pablofernandez2390-ux.github.io/Galer-a/", "imagen": "previews/galeria.jpg", "categoria": "Herramientas"},
+  {"titulo": "Laboratorio de argumentos", "descripcion": "Construí y revisá tesis, premisas y evidencias. Funciona sin conexión.", "url": "https://pablofernandez2390-ux.github.io/Laboratorio-Argumentos/", "imagen": "previews/laboratorio-argumentos.jpg", "categoria": "Herramientas"},
+  {"titulo": "Revelador de chantas", "descripcion": "Anotá precios en almacenes y detectá aumentos sospechosos.", "url": "https://pablofernandez2390-ux.github.io/Revel-chant/revelador-de-chantas.html", "imagen": "previews/revelador-de-chantas.jpg", "categoria": "Herramientas"}
 ]
