@@ -82,6 +82,8 @@ dialog label{display:block;margin:10px 0 4px;font-size:.85rem;color:var(--sub)}
     <label>Enlace (https://…) *</label><input id="fUrl" type="url" required placeholder="https://pablofernandez2390-ux.github.io/repo/">
     <label>Descripción</label><input id="fDesc" maxlength="140">
     <label>Categoría</label><input id="fCat" list="cats" placeholder="Juegos, Herramientas…" maxlength="30"><datalist id="cats"></datalist>
+    <label>Autor (solo si la app no es tuya)</label><input id="fAutor" maxlength="40" placeholder="Ej: INGAR">
+    <label>Sitio del autor</label><input id="fAutorUrl" type="url" placeholder="https://…">
     <label>Portada (carpeta previews/)</label>
     <div style="display:flex;gap:6px"><select id="fImg"></select><button type="button" id="btnRecargar" title="Volver a leer la carpeta">↻</button></div>
     <img id="fPrev" alt="">
@@ -141,7 +143,7 @@ function pintar(){
     const im = document.createElement('img'); im.className='mini'; im.alt=''; if(a.imagen) im.src=a.imagen;
     const d = document.createElement('div'); d.className='datos';
     const b = document.createElement('b'); b.textContent=a.titulo;
-    const s = document.createElement('small'); s.textContent=(a.categoria||'Sin categoría');
+    const s = document.createElement('small'); s.textContent=(a.categoria||'Sin categoría')+(a.autor?' · por '+a.autor:'');
     const e = document.createElement('span'); e.className='estado '+(a.visible?'si':'no'); e.textContent=a.visible?'Visible':'Oculta';
     d.append(b,s,document.createElement('br'),e);
     const bt = document.createElement('div'); bt.className='botones';
@@ -190,7 +192,7 @@ function abrir(a){
   editId = a?a.id:null;
   $('dlgTitulo').textContent = a?'Editar app':'Nueva app';
   $('fTitulo').value=a?.titulo||''; $('fUrl').value=a?.url||''; $('fDesc').value=a?.descripcion||'';
-  $('fCat').value=a?.categoria||''; $('fVisible').checked = a?!!a.visible:true;
+  $('fCat').value=a?.categoria||''; $('fAutor').value=a?.autor||''; $('fAutorUrl').value=a?.autorUrl||''; $('fVisible').checked = a?!!a.visible:true;
   $('cats').replaceChildren(...[...new Set(apps.map(x=>x.categoria).filter(Boolean))].map(c=>{const o=document.createElement('option');o.value=c;return o;}));
   llenarSelect(a?.imagen||'');
   $('dlg').showModal();
@@ -200,8 +202,9 @@ $('btnCancelar').onclick = ()=>$('dlg').close();
 $('form').onsubmit = async e=>{
   e.preventDefault();
   const datos = { titulo:$('fTitulo').value.trim(), url:$('fUrl').value.trim(), descripcion:$('fDesc').value.trim(),
-    categoria:$('fCat').value.trim(), imagen:$('fImg').value, visible:$('fVisible').checked };
+    categoria:$('fCat').value.trim(), autor:$('fAutor').value.trim(), autorUrl:$('fAutorUrl').value.trim(), imagen:$('fImg').value, visible:$('fVisible').checked };
   if(!/^https?:\/\//i.test(datos.url)){ aviso('El enlace debe empezar con https://'); return; }
+  if(datos.autorUrl && !/^https?:\/\//i.test(datos.autorUrl)){ aviso('El sitio del autor debe empezar con https://'); return; }
   try{
     if(editId) await update(nodo(editId),datos);
     else await set(push(col),{...datos,orden:apps.length,creado:serverTimestamp()});

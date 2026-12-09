@@ -39,6 +39,8 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:
 .info{padding:10px;display:flex;flex-direction:column;gap:6px;flex:1}
 .info h2{margin:0;font-size:1rem}
 .info p{margin:0;font-size:.8rem;color:var(--sub);flex:1}
+.autor{font-size:.72rem;color:var(--acento2);text-decoration:none}
+.autor:hover{text-decoration:underline}
 .acciones{display:flex;gap:6px}
 a.abrir{flex:1;text-align:center;text-decoration:none;padding:9px;border-radius:10px;background:var(--acento);color:#fff;font-weight:600;font-size:.9rem}
 .borrar{padding:9px 10px;font-size:.8rem}
@@ -112,7 +114,10 @@ function render(){
     const l = document.createElement('a'); l.className='abrir'; l.textContent='Abrir';
     if(urlOk(a.url)){ l.href=a.url; l.target='_blank'; l.rel='noopener'; }
     ac.appendChild(l);
-    i.append(h,p,ac); t.append(v,i); return t;
+    i.append(h);
+    if(a.autor){ const au = document.createElement(urlOk(a.autorUrl)?'a':'span'); au.className='autor'; au.textContent='por '+a.autor+(urlOk(a.autorUrl)?' ↗':'');
+      if(urlOk(a.autorUrl)){ au.href=a.autorUrl; au.target='_blank'; au.rel='noopener'; } i.append(au); }
+    i.append(p,ac); t.append(v,i); return t;
   }));
 }
 
