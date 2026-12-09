@@ -1,0 +1,23 @@
+[
+  {
+    "titulo": "Minigames Retro",
+    "descripcion": "Mis minigames: Estrato, Hervor y más.",
+    "url": "https://TU-USUARIO.github.io/NOMBRE-REPO-1/",
+    "imagen": "previews/minigames-retro.png",
+    "categoria": "Juegos"
+  },
+  {
+    "titulo": "Calendario de comidas",
+    "descripcion": "Organiza las 4 comidas diarias, con registro y PDF.",
+    "url": "https://TU-USUARIO.github.io/NOMBRE-REPO-2/",
+    "imagen": "",
+    "categoria": "Herramientas"
+  },
+  {
+    "titulo": "Galería",
+    "descripcion": "Imágenes, GIF y videos sin sonido.",
+    "url": "https://TU-USUARIO.github.io/NOMBRE-REPO-3/",
+    "imagen": "",
+    "categoria": "Herramientas"
+  }
+]
