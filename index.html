@@ -3,30 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14161c">
-<title>Mis Apps</title>
+<meta name="theme-color" content="#0c0817">
+<meta name="description" content="Cuantum Box Apps: colección de webapps para probar, gratis.">
+<title>Cuantum Box Apps</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
 <style>
-:root{--bg:#14161c;--card:#1d2029;--borde:#2c3040;--txt:#e9ebf2;--sub:#9aa0b4;--acento:#7c9cff}
+@font-face{font-family:'Orbitron';font-weight:800;font-display:swap;src:url(fonts/orbitron-800.woff2) format('woff2')}
+@font-face{font-family:'Orbitron';font-weight:500;font-display:swap;src:url(fonts/orbitron-500.woff2) format('woff2')}
+:root{--bg:#0c0817;--card:#150f26;--borde:#2a1f47;--txt:#f2ecff;--sub:#a79bc7;--acento:#8302fb;--acento2:#b97dff}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,sans-serif}
-header{padding:18px 14px 8px;position:sticky;top:0;background:var(--bg);z-index:5}
-h1{margin:0 0 10px;font-size:1.4rem}
+header{padding:14px 14px 8px;position:sticky;top:0;background:linear-gradient(var(--bg) 85%,transparent);z-index:5}
+.marca{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.marca img{width:54px;height:54px;display:block}
+.nombre{font-family:'Orbitron',system-ui,sans-serif;font-weight:800;font-size:1.25rem;letter-spacing:.06em;line-height:1.1;margin:0}
+.sub{display:flex;align-items:center;gap:10px;margin-top:5px;font-family:'Orbitron',system-ui,sans-serif;font-weight:500;font-size:.7rem;letter-spacing:.45em;color:var(--acento2)}
+.sub::after{content:"";flex:1;height:1px;background:var(--acento2);opacity:.5}
+.marca .txt{flex:1}
 .barra{display:flex;gap:8px}
-input,textarea,select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--borde);background:var(--card);color:var(--txt);font:inherit}
+input,select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--borde);background:var(--card);color:var(--txt);font:inherit}
+input::placeholder{color:var(--sub)}
 button{padding:10px 14px;border-radius:10px;border:1px solid var(--borde);background:var(--card);color:var(--txt);font:inherit;cursor:pointer}
-button.pri{background:var(--acento);color:#0b0e17;border-color:var(--acento);font-weight:600}
+button.pri{background:var(--acento);color:#fff;border-color:var(--acento);font-weight:600}
+#btnInstalar{display:none;font-size:.8rem;padding:8px 10px;white-space:nowrap}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px}
 .chip{white-space:nowrap;padding:6px 12px;font-size:.85rem;border-radius:99px}
-.chip.on{background:var(--acento);color:#0b0e17;border-color:var(--acento)}
+.chip.on{background:var(--acento);color:#fff;border-color:var(--acento)}
 main{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:10px 14px 80px}
 .tarjeta{background:var(--card);border:1px solid var(--borde);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.vista{aspect-ratio:16/10;background:#0e1016;display:flex;align-items:center;justify-content:center;font-size:2.6rem;font-weight:700;color:#fff;overflow:hidden}
+.vista{aspect-ratio:16/10;background:#0a0613;display:flex;align-items:center;justify-content:center;font-family:'Orbitron',system-ui,sans-serif;font-size:2.6rem;font-weight:800;color:#fff;overflow:hidden}
 .vista img{width:100%;height:100%;object-fit:cover;display:block}
 .info{padding:10px;display:flex;flex-direction:column;gap:6px;flex:1}
 .info h2{margin:0;font-size:1rem}
 .info p{margin:0;font-size:.8rem;color:var(--sub);flex:1}
 .acciones{display:flex;gap:6px}
-a.abrir{flex:1;text-align:center;text-decoration:none;padding:9px;border-radius:10px;background:var(--acento);color:#0b0e17;font-weight:600;font-size:.9rem}
+a.abrir{flex:1;text-align:center;text-decoration:none;padding:9px;border-radius:10px;background:var(--acento);color:#fff;font-weight:600;font-size:.9rem}
 .borrar{padding:9px 10px;font-size:.8rem}
 .vacio{grid-column:1/-1;text-align:center;color:var(--sub);padding:40px 10px}
 dialog{background:var(--bg);color:var(--txt);border:1px solid var(--borde);border-radius:14px;width:min(92vw,420px)}
@@ -38,10 +52,17 @@ dialog label{display:block;margin:10px 0 4px;font-size:.85rem;color:var(--sub)}
 </head>
 <body>
 <header>
-  <h1>Mis Apps</h1>
+  <div class="marca">
+    <img src="icons/logo-cubo.png" alt="Cuantum Box">
+    <div class="txt">
+      <h1 class="nombre">CUANTUM BOX</h1>
+      <div class="sub">APPS</div>
+    </div>
+    <button id="btnInstalar" type="button">Instalar</button>
+  </div>
   <div class="barra">
     <input id="buscar" type="search" placeholder="Buscar app…">
-    <button id="btnNueva" class="pri">+</button>
+    <button id="btnNueva" class="pri" aria-label="Agregar app">+</button>
   </div>
   <div class="chips" id="chips"></div>
 </header>
@@ -72,7 +93,7 @@ function leerLocales(){ try { return JSON.parse(localStorage.getItem(LS)) || [];
 function guardarLocales(){ try { localStorage.setItem(LS, JSON.stringify(locales)); } catch(e){} }
 function urlOk(u){ return /^https?:\/\//i.test(u); }
 function imgOk(u){ return u && !/^\s*(javascript|data):/i.test(u); }
-function color(t){ let h=0; for(const c of t) h=(h*31+c.charCodeAt(0))%360; return `linear-gradient(135deg,hsl(${h} 60% 40%),hsl(${(h+50)%360} 60% 28%))`; }
+function color(t){ let h=0; for(const c of t) h=(h*31+c.charCodeAt(0))%90; h+=240; return `linear-gradient(135deg,hsl(${h} 70% 42%),hsl(${h+30} 70% 26%))`; }
 function todas(){ return base.map(a=>({...a,_local:false})).concat(locales.map(a=>({...a,_local:true}))); }
 
 function render(){
@@ -150,6 +171,15 @@ document.getElementById('form').onsubmit = e=>{
   });
   guardarLocales(); render();
 };
+
+/* Instalar este centro como app (solo aparece si el navegador lo permite) */
+let promptInstalar = null;
+const btnInst = document.getElementById('btnInstalar');
+window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); promptInstalar = e; btnInst.style.display='block'; });
+btnInst.onclick = async ()=>{ if(!promptInstalar) return; promptInstalar.prompt(); await promptInstalar.userChoice; promptInstalar=null; btnInst.style.display='none'; };
+window.addEventListener('appinstalled', ()=>{ btnInst.style.display='none'; });
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+
 iniciar();
 </script>
 </body>
