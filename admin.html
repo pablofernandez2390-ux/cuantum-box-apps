@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c0817">
+<title>Panel · Cuantum Box Apps</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<style>
+@font-face{font-family:'Orbitron';font-weight:800;font-display:swap;src:url(fonts/orbitron-800.woff2) format('woff2')}
+@font-face{font-family:'Orbitron';font-weight:500;font-display:swap;src:url(fonts/orbitron-500.woff2) format('woff2')}
+:root{--bg:#0c0817;--card:#150f26;--borde:#2a1f47;--txt:#f2ecff;--sub:#a79bc7;--acento:#8302fb;--acento2:#b97dff;--rojo:#e0466b;--verde:#3ccf8e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,sans-serif}
+header{padding:14px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--borde);position:sticky;top:0;background:var(--bg);z-index:5}
+header img{width:40px;height:40px}
+.nombre{font-family:'Orbitron',system-ui,sans-serif;font-weight:800;font-size:1rem;letter-spacing:.06em;margin:0}
+.sub{font-family:'Orbitron',system-ui,sans-serif;font-weight:500;font-size:.62rem;letter-spacing:.35em;color:var(--acento2)}
+header .txt{flex:1}
+button{padding:10px 14px;border-radius:10px;border:1px solid var(--borde);background:var(--card);color:var(--txt);font:inherit;cursor:pointer}
+button.pri{background:var(--acento);border-color:var(--acento);color:#fff;font-weight:600}
+button.peligro{color:var(--rojo)}
+button:disabled{opacity:.4}
+input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--borde);background:var(--card);color:var(--txt);font:inherit}
+main{padding:14px;max-width:760px;margin:0 auto}
+.centro{text-align:center;padding:40px 10px;color:var(--sub)}
+.barra{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.barra .pri{flex:1}
+.fila{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--borde);border-radius:12px;padding:8px;margin-bottom:8px}
+.fila.oculta{opacity:.55}
+.mini{width:72px;height:45px;border-radius:6px;object-fit:cover;background:#0a0613;flex:none}
+.datos{flex:1;min-width:0}
+.datos b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.datos small{color:var(--sub)}
+.botones{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.botones button{padding:6px 9px;font-size:.8rem}
+.estado{font-size:.75rem;padding:3px 8px;border-radius:99px;border:1px solid}
+.estado.si{color:var(--verde);border-color:var(--verde)}
+.estado.no{color:var(--sub);border-color:var(--borde)}
+dialog{background:var(--bg);color:var(--txt);border:1px solid var(--borde);border-radius:14px;width:min(94vw,460px);max-height:92vh}
+dialog::backdrop{background:#000b}
+dialog label{display:block;margin:10px 0 4px;font-size:.85rem;color:var(--sub)}
+.check{display:flex;align-items:center;gap:8px;margin-top:12px}
+.check input{width:auto}
+#fPrev{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;margin-top:8px;background:#0a0613;display:none}
+.pie{display:flex;gap:8px;margin-top:16px}
+.pie .pri{flex:1}
+.aviso{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--card);border:1px solid var(--acento2);padding:10px 16px;border-radius:10px;display:none;z-index:20}
+.nota{font-size:.78rem;color:var(--sub)}
+</style>
+</head>
+<body>
+<header>
+  <img src="icons/logo-cubo.png" alt="">
+  <div class="txt"><h1 class="nombre">CUANTUM BOX</h1><div class="sub">PANEL</div></div>
+  <button id="btnSalir" style="display:none">Salir</button>
+</header>
+
+<main>
+  <div id="vLogin" class="centro">
+    <p>Entrá con tu cuenta de Google de administrador.</p>
+    <button class="pri" id="btnEntrar">Entrar con Google</button>
+    <p id="msgLogin" class="nota"></p>
+  </div>
+
+  <div id="vPanel" style="display:none">
+    <div class="barra">
+      <button class="pri" id="btnNueva">+ Nueva app</button>
+      <button id="btnImportar" style="display:none">Importar apps.json</button>
+      <a href="./" target="_blank"><button type="button">Ver página</button></a>
+    </div>
+    <div id="lista"></div>
+    <p class="nota">Las apps "ocultas" no las ve nadie más que vos. Las imágenes de portada se eligen entre las que subiste a la carpeta <b>previews/</b> del repositorio.</p>
+  </div>
+</main>
+
+<dialog id="dlg">
+  <form id="form">
+    <h2 id="dlgTitulo" style="margin:0">Nueva app</h2>
+    <label>Título *</label><input id="fTitulo" required maxlength="60">
+    <label>Enlace (https://…) *</label><input id="fUrl" type="url" required placeholder="https://pablofernandez2390-ux.github.io/repo/">
+    <label>Descripción</label><input id="fDesc" maxlength="140">
+    <label>Categoría</label><input id="fCat" list="cats" placeholder="Juegos, Herramientas…" maxlength="30"><datalist id="cats"></datalist>
+    <label>Portada (carpeta previews/)</label>
+    <div style="display:flex;gap:6px"><select id="fImg"></select><button type="button" id="btnRecargar" title="Volver a leer la carpeta">↻</button></div>
+    <img id="fPrev" alt="">
+    <label class="check"><input type="checkbox" id="fVisible" checked> Visible para todos</label>
+    <div class="pie">
+      <button type="button" id="btnCancelar">Cancelar</button>
+      <button class="pri" type="submit">Guardar</button>
+    </div>
+  </form>
+</dialog>
+<div class="aviso" id="aviso"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getDatabase, ref, get, push, set, update, remove, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { firebaseConfig, ADMIN_EMAIL } from "./firebase-config.js";
+
+const REPO = 'pablofernandez2390-ux/cuantum-box-apps';
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app), db = getDatabase(app), col = ref(db,'apps');
+const nodo = id => ref(db,'apps/'+id);
+const $ = id => document.getElementById(id);
+let apps = [], editId = null, imagenes = null;
+
+function aviso(t){ const a=$('aviso'); a.textContent=t; a.style.display='block'; clearTimeout(a._t); a._t=setTimeout(()=>a.style.display='none',2500); }
+
+/* ---------- Sesión ---------- */
+$('btnEntrar').onclick = async ()=>{
+  const p = new GoogleAuthProvider();
+  try { await signInWithPopup(auth,p); }
+  catch(e){ if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment') await signInWithRedirect(auth,p); else $('msgLogin').textContent='No se pudo entrar: '+e.code; }
+};
+$('btnSalir').onclick = ()=>signOut(auth);
+onAuthStateChanged(auth, async u=>{
+  const ok = u && u.email && u.email.toLowerCase()===ADMIN_EMAIL.toLowerCase();
+  if(u && !ok){ $('msgLogin').textContent = 'La cuenta '+u.email+' no es la de administrador.'; await signOut(auth); return; }
+  $('vLogin').style.display = ok?'none':'block';
+  $('vPanel').style.display = ok?'block':'none';
+  $('btnSalir').style.display = ok?'block':'none';
+  if(ok) cargar();
+});
+
+/* ---------- Datos ---------- */
+async function cargar(){
+  const s = await get(col);
+  apps = Object.entries(s.val()||{}).map(([id,d])=>({id,...d})).sort((a,b)=>(a.orden??999)-(b.orden??999));
+  $('btnImportar').style.display = apps.length ? 'none' : 'block';
+  pintar();
+}
+
+function pintar(){
+  const l = $('lista');
+  if(!apps.length){ l.innerHTML='<p class="centro">No hay apps cargadas. Creá una o importá las de apps.json.</p>'; return; }
+  l.replaceChildren(...apps.map((a,i)=>{
+    const f = document.createElement('div'); f.className='fila'+(a.visible?'':' oculta');
+    const im = document.createElement('img'); im.className='mini'; im.alt=''; if(a.imagen) im.src=a.imagen;
+    const d = document.createElement('div'); d.className='datos';
+    const b = document.createElement('b'); b.textContent=a.titulo;
+    const s = document.createElement('small'); s.textContent=(a.categoria||'Sin categoría');
+    const e = document.createElement('span'); e.className='estado '+(a.visible?'si':'no'); e.textContent=a.visible?'Visible':'Oculta';
+    d.append(b,s,document.createElement('br'),e);
+    const bt = document.createElement('div'); bt.className='botones';
+    const mk=(txt,fn,cls,dis)=>{ const x=document.createElement('button'); x.textContent=txt; x.onclick=fn; if(cls) x.className=cls; x.disabled=!!dis; bt.appendChild(x); };
+    mk('▲',()=>mover(i,-1),'',i===0);
+    mk('▼',()=>mover(i,1),'',i===apps.length-1);
+    mk(a.visible?'Ocultar':'Mostrar',()=>alternar(a));
+    mk('Editar',()=>abrir(a));
+    mk('Quitar',()=>quitar(a),'peligro');
+    f.append(im,d,bt); return f;
+  }));
+}
+
+async function alternar(a){ await update(nodo(a.id),{visible:!a.visible}); a.visible=!a.visible; pintar(); aviso(a.visible?'Ahora la ven todos':'Oculta'); }
+async function quitar(a){ if(!confirm('¿Quitar "'+a.titulo+'" del centro? Esto no borra la app ni su repositorio.')) return; await remove(nodo(a.id)); apps=apps.filter(x=>x.id!==a.id); pintar(); aviso('Quitada'); }
+async function mover(i,dir){
+  const j=i+dir; [apps[i],apps[j]]=[apps[j],apps[i]];
+  const cambios={}; apps.forEach((a,k)=>{ a.orden=k; cambios[a.id+'/orden']=k; });
+  pintar(); await update(col,cambios);
+}
+
+/* ---------- Portadas: lee la carpeta previews/ del repositorio ---------- */
+async function leerImagenes(forzar){
+  if(imagenes && !forzar) return imagenes;
+  try{
+    const r = await fetch(`https://api.github.com/repos/${REPO}/contents/previews`,{cache:'no-store'});
+    if(!r.ok) throw new Error(r.status);
+    imagenes = (await r.json()).filter(f=>f.type==='file' && /\.(png|jpe?g|webp|gif)$/i.test(f.name)).map(f=>'previews/'+f.name);
+  }catch(e){ imagenes = []; aviso('No se pudo leer la carpeta previews/'); }
+  return imagenes;
+}
+async function llenarSelect(actual,forzar){
+  const lista = await leerImagenes(forzar);
+  const s = $('fImg'); s.replaceChildren();
+  const o0=document.createElement('option'); o0.value=''; o0.textContent='— Sin portada (letra) —'; s.appendChild(o0);
+  const todas = actual && !lista.includes(actual) ? [actual,...lista] : lista;
+  todas.forEach(p=>{ const o=document.createElement('option'); o.value=p; o.textContent=p.replace('previews/',''); s.appendChild(o); });
+  s.value = actual||''; verPrev();
+}
+function verPrev(){ const v=$('fImg').value, p=$('fPrev'); if(v){ p.src=v; p.style.display='block'; } else p.style.display='none'; }
+$('fImg').onchange = verPrev;
+$('btnRecargar').onclick = ()=>llenarSelect($('fImg').value,true);
+
+/* ---------- Formulario ---------- */
+function abrir(a){
+  editId = a?a.id:null;
+  $('dlgTitulo').textContent = a?'Editar app':'Nueva app';
+  $('fTitulo').value=a?.titulo||''; $('fUrl').value=a?.url||''; $('fDesc').value=a?.descripcion||'';
+  $('fCat').value=a?.categoria||''; $('fVisible').checked = a?!!a.visible:true;
+  $('cats').replaceChildren(...[...new Set(apps.map(x=>x.categoria).filter(Boolean))].map(c=>{const o=document.createElement('option');o.value=c;return o;}));
+  llenarSelect(a?.imagen||'');
+  $('dlg').showModal();
+}
+$('btnNueva').onclick = ()=>abrir(null);
+$('btnCancelar').onclick = ()=>$('dlg').close();
+$('form').onsubmit = async e=>{
+  e.preventDefault();
+  const datos = { titulo:$('fTitulo').value.trim(), url:$('fUrl').value.trim(), descripcion:$('fDesc').value.trim(),
+    categoria:$('fCat').value.trim(), imagen:$('fImg').value, visible:$('fVisible').checked };
+  if(!/^https?:\/\//i.test(datos.url)){ aviso('El enlace debe empezar con https://'); return; }
+  try{
+    if(editId) await update(nodo(editId),datos);
+    else await set(push(col),{...datos,orden:apps.length,creado:serverTimestamp()});
+    $('dlg').close(); aviso('Guardado'); cargar();
+  }catch(err){ aviso('Error al guardar: '+err.code); }
+};
+
+/* ---------- Importar las apps que ya estaban en apps.json ---------- */
+$('btnImportar').onclick = async ()=>{
+  try{
+    const lista = await (await fetch('apps.json',{cache:'no-store'})).json();
+    if(!confirm('¿Importar '+lista.length+' apps de apps.json?')) return;
+    const nuevos = {};
+    lista.forEach((a,k)=>{ nuevos[push(col).key] = {titulo:a.titulo||'',url:a.url||'',descripcion:a.descripcion||'',categoria:a.categoria||'',imagen:a.imagen||'',visible:true,orden:k,creado:serverTimestamp()}; });
+    await update(col,nuevos); aviso('Importadas'); cargar();
+  }catch(err){ aviso('No se pudo importar: '+(err.code||err.message)); }
+};
+</script>
+</body>
+</html>
